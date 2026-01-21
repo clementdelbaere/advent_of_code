@@ -1,0 +1,39 @@
+from pathlib import Path
+import dataclasses as dc
+
+
+@dc.dataclass
+class Interval:
+    start: int
+    end: int
+
+    @classmethod
+    def from_str(cls, input_str: str) -> 'Interval':
+        print(f"'{input_str}'")
+        return Interval(
+            start=int(input_str.split('-')[0]),
+            end=int(input_str.split('-')[1]),
+        )
+
+    def get_invalid_IDs(self) -> list[int]:
+        ids = []
+        for i in range(self.start, self.end + 1):
+            s = str(i)
+            if len(s) % 2 == 0 and s[int(len(s)/2):] == s[:int(len(s)/2)]:
+                ids.append(i)
+                print(f"Found {i}")
+        return ids
+
+
+if __name__ == '__main__':
+
+    # file = Path(__file__).parent / "input_demo"
+    file = Path(__file__).parent / "input_real"
+
+    counter = 0
+    with open(file) as f:
+        for interval_str in f.readline().strip().split(','):
+            interval = Interval.from_str(interval_str)
+            counter += sum(interval.get_invalid_IDs())
+
+    print(f"{counter=}")
