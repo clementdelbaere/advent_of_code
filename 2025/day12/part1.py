@@ -223,6 +223,6 @@ if __name__ == '__main__':
 
     # bin_packing.print()
 
-    # bin_packing.fake_solution()
+    bin_packing.fake_solution()
 
-    print(f"{bin_packing.solve()=}")
+    # print(f"{bin_packing.solve()=}")
