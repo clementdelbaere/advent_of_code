@@ -111,9 +111,24 @@ class Maze:
         return cheats
 
 
+solutions_demo = {
+    2: 14,
+    4: 14,
+    6: 2,
+    8: 4,
+    10: 2,
+    12: 3,
+    20: 1,
+    36: 1,
+    38: 1,
+    40: 1,
+    64: 1,
+}
+
+
 if __name__ == '__main__':
-    # file, solution = Path(__file__).parent / "input_demo_1", 6
-    file, solution = Path(__file__).parent / "input_real", 0
+    file, solution = Path(__file__).parent / "input_demo_1", solutions_demo
+    # file, solution = Path(__file__).parent / "input_real", {}
 
     maze = Maze.from_file(file)
     maze.print()
@@ -131,6 +146,8 @@ if __name__ == '__main__':
             shortests[int(initial_value - shortest)].append(cheat)
             counter += 1
 
+    for k, v in shortests.items():
+        assert v == solution[k]
 
     print(f"{counter = }")
 

@@ -97,9 +97,9 @@ if __name__ == '__main__':
     file, size, starting_bytes_fallen, solution = Path(__file__).parent / "input_real", 71, 1024, 0
 
     for number_bytes_fallen in range(starting_bytes_fallen, 4000):
-        print(f"\r{number_bytes_fallen=}", =True, end='')
+        print(f"\r{number_bytes_fallen=}", flush=True, end='')
         memory = Memory.from_file(file=file, size=size, number_bytes_fallen=number_bytes_fallen)
         if not memory.is_finishable():
             print()
-            print(',' .join(memory.bytes[-1]))
+            print(','.join(memory.bytes[-1]))
             break
