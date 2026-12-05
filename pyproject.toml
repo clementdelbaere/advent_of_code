@@ -7,7 +7,11 @@ authors = [
     { name = "ClementDelbaere", email = "clement.delbaere@gmail.com" }
 ]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "pyqt6>=6.12.1",
+]
 
 [project.scripts]
 advent-of-code = "advent_of_code:main"
